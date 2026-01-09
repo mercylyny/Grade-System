@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Gift Picker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .box {
+      max-width: 420px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>  <div class="box">
+    <h2>🎁 Number-Based Gift Picker</h2><label>Your Name</label>
+<select>Enter your name:
+<option>Mercy</option>
+<option>julius</option>
+<option>Peter</option>
+</select>
+<label>Pick a Number</label>
+<select id="numberList">
+  
+  <option value="">-- Select a number --</option>
+</select>
+
+<button onclick="pickNumber()">Confirm Pick</button>
+
+<div class="result" id="result"></div>
+
+
+  </div>  <script>
+    // SECRET mapping: numbers to names (only visible in code)
+    let giftMap = {
+      1: "Peter",
+      2: "Mercy",
+      3: "Olive",
+      4: "Julius",
+      5: "Reachel",
+      6: "Zowie",
+      7: "martha",
+      8: "Sylivia",
+      9: "Brenda",
+      10: "Caroline",
+      11: "Jordan",
+      12: "Junior",
+      13: "paul",
+    };
+
+    let availableNumbers = Object.keys(giftMap);
+    const selectBox = document.getElementById("numberList");
+
+    function updateDropdown() {
+      selectBox.innerHTML = '<option value="">-- Select a number --</option>';
+      availableNumbers.forEach(num => {
+        let option = document.createElement("option");
+        option.value = num;
+        option.textContent = "Number " + num;
+        selectBox.appendChild(option);
+      });
+    }
+
+    updateDropdown();
+
+    function pickNumber() {
+      const picker = document.getElementById("pickerName").value.trim();
+      const chosenNumber = selectBox.value;
+
+      if (picker === "" || chosenNumber === "") {
+        alert("Please enter your name and pick a number.");
+        return;
+      }
+
+      const assignedPerson = giftMap[chosenNumber];
+
+      if (picker === assignedPerson) {
+        alert("You cannot pick your own number!");
+        return;
+      }
+
+      document.getElementById("result").innerText = `${picker}, you will gift 🎁 ${assignedPerson}`;
+
+      // Remove number so it cannot be picked again
+      delete giftMap[chosenNumber];
+      availableNumbers = Object.keys(giftMap);
+      updateDropdown();
+    }
+  </script></body>
+</html>
